@@ -1,0 +1,30 @@
+name: ServerMonitor
+version: "1.0.0"
+main: com.servermonitor.ServerMonitor
+api-version: "26.3"
+description: "Asynchronous filesystem, security, and activity monitoring with Discord alerts."
+author: "ServerMonitor"
+
+commands:
+  servermonitor:
+    description: "Manage ServerMonitor"
+    usage: "/servermonitor <status|reload|scan|history|test|ignore>"
+    aliases: [sm, servermon]
+
+permissions:
+  servermonitor.admin:
+    description: "Full ServerMonitor administration access"
+    default: op
+    children:
+      servermonitor.reload: true
+      servermonitor.scan: true
+      servermonitor.history: true
+  servermonitor.reload:
+    description: "Reload ServerMonitor configuration"
+    default: op
+  servermonitor.scan:
+    description: "Run a manual server file scan"
+    default: op
+  servermonitor.history:
+    description: "View recent ServerMonitor events"
+    default: op

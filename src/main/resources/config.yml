@@ -1,0 +1,145 @@
+# ServerMonitor configuration
+# Reload with: /servermonitor reload
+# Never place a webhook URL in a public paste or bug report.
+
+server-name: "Survival Server"
+
+discord:
+  enabled: true
+  # Primary Discord webhook. Leave as YOUR_WEBHOOK_URL to run without Discord delivery.
+  webhook-url: "YOUR_WEBHOOK_URL"
+  # Optional route-specific webhooks. Blank means use the primary webhook.
+  security-webhook-url: ""
+  activity-webhook-url: ""
+  filesystem-webhook-url: ""
+  username: "ServerMonitor"
+  avatar-url: ""
+  connect-timeout-seconds: 10
+  request-timeout-seconds: 20
+  max-retries: 3
+  retry-base-delay-ms: 1000
+  # Proactive spacing between webhook requests, in milliseconds.
+  min-send-interval-ms: 400
+  batch-window-ms: 3000
+  summarize-overflow-at: 100
+  critical-queue-limit: 500
+  spool-failed: true
+  max-spool-files: 5000
+  spool-replay-interval-seconds: 30
+  notify-startup: true
+  notify-shutdown: true
+  colors:
+    created: "#57F287"
+    modified: "#FAA61A"
+    deleted: "#ED4245"
+    renamed: "#5865F2"
+    security: "#9B59B6"
+    activity: "#00A8FC"
+
+monitoring:
+  server-files: true
+  plugin-files: true
+  world-files: true
+  configuration-files: true
+  player-data: true
+  server-activity: true
+  initialize-baseline: true
+  persist-baseline: true
+  baseline-save-interval-seconds: 300
+  # Periodic reconciliation catches changes missed by the native watcher. 0 disables it.
+  reconciliation-seconds: 300
+  # Activity summaries are deliberately aggregated to prevent Discord flooding.
+  activity-summary-interval-seconds: 30
+
+notifications:
+  file-created: true
+  file-modified: true
+  file-deleted: true
+  file-renamed: true
+  directory-changes: true
+  player-activity: true
+  plugin-changes: true
+  security-events: true
+  # SUMMARY (one digest per interval), INDIVIDUAL, or CRITICAL_ONLY
+  world-files-mode: SUMMARY
+  world-summary-interval-seconds: 20
+  activity:
+    player-join-quit: true
+    player-death: true
+    block-place-break: true
+    container-interactions: true
+    entity-spawn: true
+    entity-death: true
+    entity-spawn-mode: SUMMARY
+    entity-death-mode: SUMMARY
+    world-load-unload: true
+    world-changes: true
+    plugin-enable-disable: true
+    gamemode-change: true
+    inventory-modifications: true
+    sensitive-commands: true
+    whitelist-changes: true
+    include-player-ip: false
+
+performance:
+  debounce-ms: 1000
+  batch-size: 8
+  # Absolute cap for the in-memory notification queue.
+  queue-limit: 10000
+  hash-large-files: false
+  max-hash-size-mb: 50
+  # Region files are large and noisy; leave this false unless you need world-file hashes.
+  hash-world-files: false
+  max-files: 250000
+  max-pending-paths: 200000
+  rename-grace-ms: 2500
+  http-threads: 2
+
+ignore:
+  paths:
+    - "logs/"
+    - "cache/"
+    - "plugins/ServerMonitor/cache/"
+    - "plugins/ServerMonitor/spool/"
+    - "plugins/ServerMonitor/tmp/"
+    - "plugins/ServerMonitor/*.log"
+  extensions:
+    - ".tmp"
+    - ".lock"
+    - ".part"
+
+security:
+  monitor-ops: true
+  monitor-bans: true
+  monitor-whitelist: true
+  monitor-server-properties: true
+  monitor-plugin-jars: true
+  monitor-permissions: true
+  monitor-critical-files: true
+  severity:
+    ops-change: CRITICAL
+    bans-change: HIGH
+    whitelist-change: HIGH
+    server-properties-change: HIGH
+    plugin-jar-added: HIGH
+    plugin-jar-modified: HIGH
+    plugin-jar-deleted: HIGH
+    permission-change: HIGH
+    critical-file-deleted: CRITICAL
+    critical-file-modified: HIGH
+    world-deletion: HIGH
+    suspicious-jar: HIGH
+  critical-files:
+    - "ops.json"
+    - "whitelist.json"
+    - "banned-players.json"
+    - "banned-ips.json"
+    - "server.properties"
+    - "bukkit.yml"
+    - "spigot.yml"
+    - "permissions.yml"
+    - "commands.yml"
+    - "help.yml"
+    - "eula.txt"
+    - "config/paper-global.yml"
+    - "config/paper-world-defaults.yml"
